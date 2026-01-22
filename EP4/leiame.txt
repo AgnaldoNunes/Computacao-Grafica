@@ -1,0 +1,29 @@
+Nome:Agnaldo Nunes de Oliveira
+NUSP: 11221946
+
+EP4 - Simulador de Vôo
+
+Descrição:
+Este exercício programa implementa um simulador de vôo simples, onde o usuário pode controlar a navegação de uma nave por meio do teclado. A cena é composta por objetos do tipo Cubo e Esfera, que podem ser deformados por transformações afins.
+
+Funcionalidades implementadas:
+- Modelagem da cena usando cubos e esferas.
+- Parâmetros de estado para cada objeto: posição, rotação, escala, velocidade de rotação e velocidade de translação.
+- Construção da cena com um cubo "CHAO" e um cubo "BOLA" como referências, além de mais 2 objetos do tipo Esfera e 2 do tipo Cubo.
+- Botões 'Executar/Pausar' e 'Passo' para controlar a animação.
+- Controle da nave usando o teclado:
+  - Teclas 'J' e 'L': decrementa/incrementa a velocidade de translação.
+  - Tecla 'K': zera a velocidade de translação.
+  - Teclas 'W' e 'X': incrementa/decrementa a rotação em x (pitch).
+  - Teclas 'A' e 'D': incrementa/decrementa a rotação em y (yaw).
+  - Teclas 'Z' e 'C': incrementa/decrementa a rotação em z (roll).
+- Orientação da câmera em relação ao mundo, considerando as rotações aplicadas.
+- Movimento da nave calculado usando a velocidade de translação e o intervalo de tempo entre os frames.
+- Depuração usando `console.log()` para imprimir informações sobre a posição, orientação e velocidade da nave a cada passo da animação.
+
+Dependências:
+- WebGL
+- glMatrix (biblioteca para operações de matrizes e vetores)
+
+Bugs conhecidos:
+- Nenhum bug conhecido até o momento.

@@ -1,0 +1,183 @@
+Todos contra a dengue!
+
+O prazo de entrega deste EP é 23h59m de sábado, dia 4/05/2024. EPs com atraso receberão desconto de 2 pontos por dia.
+
+Veja esse vídeo do EP3 para entender o funcionamento desse EP.
+
+Introdução
+Como pano de fundo, considere um “inseticida” que precisamos usar para matar mosquitos da dengue. Mas nosso inseticida só consegue disparar um “tiro” de cada vez. Um mosquito é eliminado quanto um “tiro” acerta sua cabeça.
+
+Objetivo
+O objetivo desse exercício programa é praticar o uso do WegGL e programação com shaders, mas ainda no espaço 2D. Além de controlar o estado de objetos de forma interativa, vamos simular a aceleração de um corpo sobre o efeito de uma força (assim, o caminho percorrido pelo tiro não será uma linha reta) e comportamentos aleatórios de vôo de um mosquito.
+
+Objetos que compõem a cena
+Nesse EP você pode modelar os objetos da cena usando formas primitivas como triângulos, quadrados e círculos em WebGL. Vamos assumir que os objetos estão distribuídos no espaço [0,1] tanto na horizontal quanto na vertical.
+
+Sugerimos criar algumas classes para cada um dos seguintes objetos:Inseticida, Tiro e Mosquito. A seguir, vamos apresentar o comportamento esperado de objetos de cada tipo.
+
+Inseticida
+Algumas constantes que você pode usar:
+
+
+const BICO_INSETICIDA = 0.075;
+const LAR_INSETICIDA = 0.05;
+const ALT_MIN_INSETICIDA = 0.25;
+const ALT_MAX_INSETICIDA = 0.75;
+const ANG_MIN_INSETICIDA = -35;
+const ANG_MAX_INSETICIDA =  75;
+const COR_INSETICIDA_BASE = [0, .7, .9, 1];
+const COR_INSETICIDA_PARAFUSO = [0, 0.2, 0.5, 1];
+const COR_INSETICIDA_BICO = [0, 0.8, 1, 1];
+const ALT_PASSO = 0.02;
+const ANG_PASSO = 2;
+Considere que a base do inseticida está grudada no canto esquerdo. A altura da base pode variar entre ALT_MIN_INSETICIDA e ALT_MAX_INSETICIDA. Para variar a altura da base, use as teclas “i” e “k”, aumentando ou diminuindo a altura de ALT_PASSO.
+
+O bico do inseticida está preso à base por um “parafuso”. Podemos rodar o bico entre os ângulos ANG_MIN_INSETICIDA e ANG_MAX_INSETICIDA. Para variar o ângulo do bico ao redor do parafuso, use as teclas “j” e “l” para rodar no sentido anti-horário e horário, respectivamente, variando de ANG_PASSO.
+
+O inseticida é capaz de lançar “tiros” de veneno que matam os mosquitos. Não mais que um tiro pode ser exibido na tela a cada instante. Um tiro é lançado do bico do inseticida quando a tecla “t” é pressionada. O tiro segue a mesma direção definida pelo bico do inseticida. Um tiro recebe ação da força da gravidade G e portanto é atraída para o chão (“cai” com o tempo) e sua trajetória não é linear.
+
+Posição, velocidade e aceleração
+Considere que o último quadro foi desenhado dt segundos antes.
+
+A posição de um objeto com velocidade vel pode ser atualizada seguindo a fórmula:
+
+pos = pos + vel * dt
+No entanto, sob o efeito de uma aceleração G, a velocidade também deve ser atualizada segundo:
+
+vel = vel + G * dt.
+Como G corresponde à força da gravidade, apenas a componente vertical é afetada.
+
+Simulação do Tiro
+Para implementar a nossa classe Tiro, utilizamos as seguintes constantes:
+
+
+const TIRO_VX = 0.01;
+const TIRO_VY = 0.01;
+
+const COR_TIRO = [0, 0, 0, 1]
+const G = -0.05;
+A interface deve oferecer um controle para simular velocidades diferentes do tiro. Assumindo que o tiro tem velocidade proporcional a (TIRO_VX, TIVO_VY), inicialmente no sentido do bico do inseticida. Essa velocidade pode ser multiplicada por um fator definido pela barra Velocidade (veja nossa gravação).
+
+Mosquitos
+Para desenhar um mosquito, usamos as seguintes constantes:
+
+
+const ALT_DENGUE = 0.05;
+const LAR_DENGUE = 0.05;
+const MAX_VEL_DENGUE = 0.05;
+const COR_DENGUE = [0.5, 0.3, 0.2, 1];
+const BORDA = 0.15;
+A cabeça de um mosquito tem altura ALT_DENGUE e largura LAR_DENGUE. Para efeito de contato com um tiro, considere apenas a cabeça do mosquito.
+
+Dentro do quadrado [0,1], os mosquitos ficam voando no espaço [BORDA, 1-BORDA]. Para simular as asas, desenhamos um triângulo de cada lado, que rotacionam para cima e para baixo (veja nosso vídeo). A cor das asas e dos olhos são sorteados para cada mosquito. Fique a vontade para escolher parâmetros para a animação das asas.
+
+Vôo dos mosquitos
+A posição inicial de cada mosquito é sorteada no interior do quadrado, considerando a BORDA.
+
+Cada mosquito tem uma velocidade inicial sorteada e pode se deslocar em qualquer direção. Sua velocidade é limitada por MAX_VEL_DENGUE em qualquer direção. Ao atingir uma borda, seu movimento é simplesmente refletido.
+
+Para simular um comportamento aleatório do vôo, a velocidade deve sofrer perturbações aleatórias. Sinta-se a vontade para escolher valores de perturbação que achar mais adequados.
+
+O que seu programa deve fazer
+Para facilitar a depuração do seu programa, vamos adotar uma referência única comum a todas as cenas/trabalhos, que é um quadrado de lado de 0 a 1. Seu vertex shader deve transformar os vértices definidos nesse espaço para o espaço de desenho do WebGL.
+
+Além do controle de velocidade do tiro, seu programa deve oferecer dois botões: ‘Executar/Pausar’ e ‘Passo’.
+
+O programa deve iniciar executando a animação, exibindo os mosquitos voando. Ao clicar em “Pausar” os mosquitos devem parar de voar. Quando pausado, o botão “Passo” pode ser clicado.
+
+Quanto o botão “Passo” é clicado, a animação deve avançar 0.1 s. Use o console.log() para imprimir o estado de todos os objetos.
+
+Ao clicar em “Executar”, o programa retorna ao seu comportamento normal. Nesse caso, o botão “Passo” não teria nenhum efeito e por isso deve ser desabilitado.
+
+Sugestão de roteiro
+Implemente e teste a interface:
+
+os botões ‘Executar/Pausar’ e ‘Passo’, acredito que vão lhe ajudar muito. Eu usei um intervalo de 0.1 s para cada passo da simulação.
+
+a barra de velocidade, com mensagens apropriados ao console.
+
+Crie a cena, um objeto por vez, sem animação. Escreva mensagens usando console.log() para mostrar o que o seu programa está fazendo.
+
+Inseticida: não precisa de animação. Pode mudar de estado sempre que uma das teclas “i”, “j”, “k”, “l” são acionadas.
+
+Tiro: comece desenhando o tiro na extremidade do bico do inseticida. A velocidade do tiro deve ter a mesma direção do bico.
+
+Animação do tiro: considere G para atualizar a componente vertical de velocidade.
+
+Mosquito: desenhe um mosquito, um quadro, com dois circulos como olhos e dois triângulos como asas. As cores e ângulo inicial das asas devem ser aleatórios.
+
+animação das asas: faça as asas rodarem para cima e para baixo. Você pode considerara ângulos limites que, ao serem atingidos, mudam a direção de rotação das asas.
+
+animação do vôo: sorteie uma velocidade inicial de translação. Para cada quadro, perturbe essa velocidade com valores aleatórios.
+
+Divirta-se testando o seu programa matando mosquitos. Comece testando com 1 e depois pode aumentar o número de mosquitos. Os mosquitos podem se sobrepor, mas um tiro só elimina um mosquito de cada vez.
+
+DICA:
+não deixe para a última hora!
+O que você deve entregar
+Considere o seguinte trecho de HTML:
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=utf-8">
+    <title>EP03 de MAC0420/MAC5744</title>
+    <script src="http://www.ime.usp.br/~hitoshi/mac0420/libs/MVnew.js"></script>
+    <script src="http://www.ime.usp.br/~hitoshi/mac0420/libs/macWebglUtils.js"></script>
+    <script src="dengue.js"></script>
+</head>
+
+<body>
+    <h1>EP03 - MAC0420/MAC5744 - Mata Mosquito</h1>
+    <p></p>
+    <hr>
+    <p></p>
+    <table>
+    <tr>
+        <td><input type="button" id= "bRun" value="Pausar" /></td>
+        <td><input type="button" id= "bStep" value=" " disabled/></td>
+    </tr>
+    <tr>
+        <td>Velocidade:</td>
+        <td><input type="range" id= "bVel" name="Velocidade: " value="3" min="1" max="10" step="1" /></td>
+    </tr>        
+    </table>
+   <p></p>
+    <hr>
+    <p></p>
+    <canvas id="glcanvas" width="640" height="480">
+        Opa! parece que seu navegador não suporta o canvas do HTML5.
+    </canvas>
+    <p></p>
+    <hr>
+    <p></p>
+    <p>Use as teclas 't' para atirar, e 'i', 'j', 'k' e 'l' para mover o bico.</p>
+    <hr>
+</body>
+
+</html>
+Salve esse trecho como index.html (ou dengue.html ou qualquer outro nome) e use esse arquivo para desenvolver sua solução em dengue.js. Você NÃO deve modificar o conteúdo desse arquivo index.html. Em particular, use e não modifique os ids das tags <input> e <canvas> no seu dengue.js. O arquivo index.html será usado na correção.
+
+Baseado nesse index.html, entregue APENAS um arquivo dengue.js contendo todo o seu programa.
+
+Não esqueça de preencher o cabeçalho do arquivo dengue.js, assinando seu nome e NUSP e preenchendo os itens do relatório/documentação.
+
+Critério de avaliação
+Uma ideia sobre os pesos de cada item é fornecida a seguir, embora o critério real deva ser revisado e definido após a entrega dos trabalhos.
+
+15% - Interface: botões Executar/Pausar, velocidade. Mensagens de depuração.
+10% - Documentação: cabeçalho e descrição de cada classe, função etc.
+20% - Inseticida: controle da altura da base e orientação do bico.
+20% - Tiro: controle da posição inicial, direção e efeito de G.
+20% - Mosquitos: animação das asas e comportamento de vôo.
+15% - Integração: tiros eliminando um mosquito por vez.
+Honestidade Acadêmica
+Esse é um exercício individual, não em grupo. Isso não significa que você não pode receber ajuda de outras pessoas, inclusive de seus colegas. De uma forma geral, gostaríamos de incentivar as discussões de ideias, conceitos e alternativas de solução. Nossa maior recomendação é evitar olhar o código fonte de uma solução antes de escrever o seu programa. Em caso de dúvida, consulte nossa página.
+
+De forma sucinta, evite as seguintes ações que caracterizam desonestidade acadêmica na realização dos trabalhos individuais desse curso:
+
+buscar e obter uma solução (parcial ou completa, correta ou não) de exercício programa (EP) na internet ou qualquer outro meio físico ou virtual, durante o período de submissão do referido EP;
+solicitar ou obter uma cópia (parcial ou completa, correta ou não) da solução de um EP durante o seu período de submissão;
+permitir que um colega acesse uma cópia (parcial ou completa, correta ou não) do seu EP, durante o período de submissão;
+ainda mais grave é o plágio, que se configura pela utilização de qualquer material não visto em aula ou não descrito no enunciado, que não seja de sua autoria, em parte ou ao todo, e entregar, com ou sem edição, como se fosse seu trabalho, para ser avaliado.

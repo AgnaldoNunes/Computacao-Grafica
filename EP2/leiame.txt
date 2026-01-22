@@ -1,0 +1,14 @@
+Introdução:
+
+O EP consiste em um jogo chamado "Pescaria". Nele, o jogador controla um arpão para pescar peixes em um ambiente virtual. O jogo apresenta interações utilizando HTML, JavaScript e elementos de interface como botões, barras de controle e eventos do mouse e teclado.
+
+Horas de Trabalho:
+Dediquei aproximadamente 6 horas por semana, totalizando 14 horas de trabalho ao longo do projeto.
+
+Dificuldades:
+Durante o desenvolvimento do jogo, encontrei algumas dificuldades, principalmente em entender e implementar o ajuste dinâmico do tamanho do canvas em resposta ao redimensionamento da janela do navegador. Além disso, na sincronização dos movimentos dos peixes e das bolhas, especialmente ao lidar com colisões e reflexões nos cantos do ambiente.
+
+Bugs:
+Ficou pendente a implementação do ajuste dinâmico do tamanho do canvas em resposta ao redimensionamento da janela do navegador. 
+
+Opcionais: Adição de música para o jogo.

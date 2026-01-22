@@ -1,0 +1,68 @@
+Introdução
+Nesse projeto final você deve definir e implementar um programa gráfico interativo para colocar em prática seus conhecimentos sobre CG e WebGL. Mas você também nào precisa se limitar ao que vimos/veremos, pode também estudar outros assuntos e incorporá-los no trabalho.
+
+Tipicamente, seu projeto deve envolver:
+
+modelamento: de uma cena dinâmica em 3D
+interatividade: alguns controles sobre a cena, como objetos móveis, controle/movimentação da câmera etc.
+realismo: como por exemplo, usando modelos de movimento usando forças, fontes de iluminação usando o modelo de Phong, mapeamento de texturas usando mipmap, etc.
+complexidade de acordo com o número de participantes.
+from scratch: aprender CG implementando os algoritmos vistos na disciplina e estender com mais algoritmos, sem ou com uso mínimo de outras bibliotecas.
+Exemplo de um projeto individual ou com 2 ou 3 pessoas
+Como exemplo de projeto individual ‘típico’ em termos de complexidade, vamos adotar um “simulador de vôo”.
+
+modelamento: objetos 3D dentro de um volume grande o suficiente para permitir a sensação de vôo. A cena pode ser constituída por poliédros como paralelepípedos para prédios, troncos de pirâmide para montanhas, etc.
+interatividade: colocar uma câmera no “nariz” da nave e fazê-la “voar” pela cena, controlando a translação e rotação em 3D.
+realismo: textura nos prédios, grama nos vales, neve nas montanhas usando pintura com gradientes, água em lagos, iluminação de Phong para efeitos de sombreamento, etc.
+
+complexidade para um grupo de 2 pessoas
+modelar mais objetos, com maior realismo, como árvores, carros, pessoas, etc.
+aumentar a interatividade, com mais câmeras (aeronaves), permitindo a mudança de uma câmera para outra usando alguma combinação de teclas.
+ou ainda com múltiplas visualizações simultâneas, separando o canvas em 2, controladas por outras teclas, simulando 2 pessoas voando.
+complexidade para um grupo de 3 pessoas
+aumentar o realismo com mais objetos e fenômenos, fazendo a simulação de vento, ondas no mar, fogo, névoa, ou incluindo objetos animados com modelos de comportamentos, como carros que param nos semáforos, reoada de pássaros, manadas de animais, etc.
+algo moderno/complexo que vocês desejem implementar, como foco em CG.
+Portanto, a complexidade de projetos com mais pessoas deve ser multiplicado pelo número de participantes e não dividido.
+
+Parte 1 (25% da nota): definição do projeto até 4a-feira, 15/05.
+Esse projeto pode ser feito individualmente ou em grupo de até 3 pessoas. Portanto a ideia/proposta deve ser sua (do seu time), não copie de outras pessoas/grupos.
+
+Preencha esse formulário online até 23h59 de 4a-feira, 15/05. Formulário preenchidos ou modificados após essa data terão desconto de 20% da nota para cada dia de atraso.
+
+De forma resumida a proposta deve conter:
+
+título do projeto
+nome dos membros do grupo em ordem alfabética
+descrição do sistema: exemplo: simulador de jogo de beach peteca tenis paredão com ….
+descrição dos modelos: exemplo: raquete, peteca, quadra, rede e jogadores usando esferas e cilíndros.
+descrição da interatividade: a câmera vai simular a visão de um dos jogadores. A raquete será modelada como uma esfera achatada ligada rigidamente a um cilindro. Sua posição será controlada pelas teclas ‘ijkl’ e a barra de espaço impulsiona a raquete para bater na peteca. A força da batida depende de quanto tempo a tecla de espaço é segurada.
+definir detalhes como ângulo: exemplo, se a peteca bate no centro da raquete, ele vai para frente. Quanto mais na borda, maior o ângulo de dispersão da peteca ao ser rebatida.
+e/ou controle da câmera da cena (primeira pessoa, por cima, pelo lado, etc.), controle da posição do jogador que apenas anda no plano, sem controle da raquete.
+realismo: quadra com textura, peteca sobre efeito de gravidade, parede que reflete a peteca com textura, iluminação de Phong, etc.
+métodos: que algoritmos se pretente implementar? Pretende-se usar alguma biblioteca (nesse caso justifique)?
+complexidade: o que se espera que cada membro da equipe vai fazer?
+Parte 2 (60% da nota): entrega do código fonte e relatório até 2a-feira, 24/06.
+Além do código fonte do programa em WebGL, seu time deve entregar um relatório. Uma sugestão para a organização do relatório é a seguinte:
+
+Capa com título do projeto, membros, breve descrição (resumo do relatório)
+Introdução: descrição do trabalho
+O que o sistema faz?
+Mini manual do usuário
+indique como executar o código
+Como o sistema foi desenvolvido?
+descrever os modelos, interatividade, e os algoritmos e métodos implementados para melhorar o realismo, etc.
+alterações que o projeto sofreu a partir da proposta de 15/05.
+Descrição das atividades realizadas por cada membro:
+Bugs e problemas conhecidos
+Não há um limite de páginas mas seja claro e sucinto. Você deve usar figuras/imagens para ilustrar o funcionamento do sistema.
+
+Parte 3 (15% da nota): apresentação em 26/06 e 28/06.
+Cada grupo terá 10 minutos para apresentar seu trabalho. Todos os membros do grupo devem estar presentes em todas as apresentações para participar na avaliação dos trabalhos.
+
+Uma sugestão de roteiro para a sua apresentação.
+
+[< 1 min] Introdução dos membros: “bom dia, meus nomes ….”
+[< 1 min] Descrição do projeto - o que o sistema faz: “nós implementamos um simulador de drones para pulverizar plantações de …, controles são, …”
+[2-4 min] Descrição da metodologia - como foi desenvolvido: o que foi feito (ferramentas), quem fez o que: “a X fez o modelamento das … com mapeamento de textura, e Y a animação e o modelo de Phong, e …”.
+[3-5 min] demonstração
+Treinem para falar mais de 8m e menos de 10m.

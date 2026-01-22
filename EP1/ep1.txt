@@ -1,0 +1,71 @@
+Exercício Programa 1 (EP1): Cronômetro e Timer
+Data de entrega: Sábado, 16 de março de 2024, até 23:59 h. Veja a política de desconto em caso de atraso.
+
+O que entregar: Um arquivo zip contendo todos os arquivos necessários para executar o seu programa. Como esqueleto do HTML, CSS e Javascript, recomendamos usar o programas disponíveis no Apêndice 1 da nossa apostila online.
+
+Objetivos
+Treinar a sua habilidade com HTML, CSS e Javascript para criar um programa Web interativo. Isso vai permitir também treinar o uso de funções de callback, animação e controle de tempo de execução dentro de uma aplicação.
+
+Para uma breve revisão de HTML, CSS e Javascript leia o apêndice 1 da nossa apostila online.
+
+Descrição
+Você deverá implementar um programa interativo usando HTML, CSS e Javascript para criar um cronômetro/temporizador (CT). O cronômetro (Crono), quando acionado pela tecla Start, marca o tempo de zero até um determinado Tempo. O temporizaodr (Timer), quando acionado pela tecla Start, marca o tempo de forma decrescente, de um determinado Tempo até zero. O Tempo deve ser mostrado no formato MM:SS onde MM são minutos e SS os segundos. Ao terminar, tanto o relógio quanto o temporizador devem mostrar o valor de Tempo no display principal.
+
+O programa possui ainda um segundo display (o relógio principal) que mostra minutos, segundos e centésimos de segundo no formato MM:SS:MS quando o cronometro/timer estiver contando tempo.
+
+Para definir o Tempo usado pelo Crono e Timer, você deve implementar um teclado com as teclas de 0 a 9 e uma tecla Cl que, ao ser acionada, limpa o visor de Tempo. Essas teclas devem ficar desabilitadas enquanto o cronômetro/timer estiver acionado e/ou pausado.
+
+Operação:
+Todo o cronômetro/timer é controlado apenas pelos botões da interface em HTML.
+
+O Tempo e o modo de operação (Crono/Timer) podem ser definidos apenas quando o relógio estiver parado.
+
+Dicas
+Caso o usuário digitar valores incorretos, ao clicar em Start, o tempo deve ser normalizado para valores no intervalo [0, 59]. Você pode simplesmente substituir valores de minutos e/ou segundos maiores que 59 por 59.
+
+Para facilitar a correção adote os nomes ep01.html, ep01.css e ep01.js para os seus arquivos e inclua o seguinte cabeçalho no arquivo ep01.js:
+
+
+
+    /* ==================================================
+        cronometro.js
+
+        Nome: 
+        NUSP:
+
+        Ao preencher esse cabeçalho com o meu nome e o meu número USP,
+        declaro que todas as partes originais desse exercício programa (EP)
+        foram desenvolvidas e implementadas por mim e que portanto não 
+        constituem desonestidade acadêmica ou plágio.
+        Declaro também que sou responsável por todas as cópias desse
+        programa e que não distribui ou facilitei a sua distribuição.
+        Estou ciente que os casos de plágio e desonestidade acadêmica
+        serão tratados segundo os critérios divulgados na página da 
+        disciplina.
+        Entendo que EPs sem assinatura devem receber nota zero e, ainda
+        assim, poderão ser punidos por desonestidade acadêmica.
+
+        Abaixo descreva qualquer ajuda que você recebeu para fazer este
+        EP.  Inclua qualquer ajuda recebida por pessoas (inclusive
+        monitores e colegas). Com exceção de material da disciplina, caso
+        você tenha utilizado alguma informação, trecho de código,...
+        indique esse fato abaixo para que o seu programa não seja
+        considerado plágio ou irregular.
+
+        Exemplo:
+
+            A minha função quicksort() foi baseada na descrição encontrada na 
+            página https://www.ime.usp.br/~pf/algoritmos/aulas/quick.html.
+
+        Descrição de ajuda ou indicação de fonte:
+
+
+
+    ================================================== */
+Não esqueça de preencher o seu nome e número USP no cabeçalho. EPs sem o cabeçalho não serão corrigidos.
+
+Use Date.now() para pegar o tempo da máquina em milisegundos.
+
+Use console.log() para colocar mensagens toda vez que uma tecla for apertada.
+
+Veja esse vídeo para entender o comportamento esperado do CT.
